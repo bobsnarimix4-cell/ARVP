@@ -67,6 +67,10 @@
     if (typeof window.switchPage === 'function') {
       window.switchPage(window.currentPage);
     }
+    var A = window.__ARVP;
+    if (A && typeof A.render === 'function') {
+      A.render();
+    }
   };
 
   window.switchPage = function (p) {
