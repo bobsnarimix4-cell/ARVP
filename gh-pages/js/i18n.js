@@ -38,7 +38,9 @@
         this.currentLang = lang;
         localStorage.setItem('arvp_lang', lang);
         document.documentElement.setAttribute('lang', lang);
-        location.reload();
+        if (typeof window.applyTranslations === 'function') {
+          window.applyTranslations();
+        }
       }
     }
   };

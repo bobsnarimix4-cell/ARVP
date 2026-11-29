@@ -21,9 +21,11 @@
   }
   clearLegacyRemoteData();
 
-  // Apply i18n translations
-  var i18n = window.ARVP_I18N;
-  if (i18n) {
+  window.currentPage = 'calc';
+
+  window.applyTranslations = function() {
+    var i18n = window.ARVP_I18N;
+    if (!i18n) return;
     document.documentElement.setAttribute('lang', i18n.currentLang);
     var frBtn = document.getElementById('langFrBtn');
     var enBtn = document.getElementById('langEnBtn');
@@ -31,9 +33,13 @@
       if (i18n.currentLang === 'en') {
         enBtn.style.background = '#0d2f7a';
         enBtn.style.color = '#fff';
+        frBtn.style.background = 'none';
+        frBtn.style.color = '#0d2f7a';
       } else {
         frBtn.style.background = '#0d2f7a';
         frBtn.style.color = '#fff';
+        enBtn.style.background = 'none';
+        enBtn.style.color = '#0d2f7a';
       }
     }
     var tabCalc = document.querySelector('.nav-btn[data-page="calc"] span');
@@ -57,10 +63,14 @@
 
     var installBtn = document.getElementById('installBtn');
     if (installBtn) installBtn.textContent = i18n.t('installBtn');
-  }
+
+    if (typeof window.switchPage === 'function') {
+      window.switchPage(window.currentPage);
+    }
+  };
 
   window.switchPage = function (p) {
-    currentPage = p;
+    window.currentPage = p;
     var i18n = window.ARVP_I18N;
     var subtitles = {
       calc: i18n ? i18n.t('subtitleCalc') : 'Posologies ARV selon le poids',
@@ -181,4 +191,6 @@
       if (b) b.classList.remove('show');
     });
   }
+
+  window.applyTranslations();
 })();
