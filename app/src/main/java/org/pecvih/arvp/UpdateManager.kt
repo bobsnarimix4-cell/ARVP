@@ -93,6 +93,11 @@ object UpdateManager {
             CryptoManager.clearCache()
             Log.i(TAG, "UPDATE APPLIED: ${info.version}")
             return UpdateResult.APPLIED
+        } catch (e: java.net.UnknownHostException) {
+            lastResult = UpdateResult.NO_NETWORK
+            lastError = e.message ?: "No network"
+            Log.w(TAG, "Unknown host during update check: ${e.message}")
+            return UpdateResult.NO_NETWORK
         } catch (e: java.io.IOException) {
             lastResult = UpdateResult.NO_NETWORK
             lastError = e.message ?: "No network"
@@ -199,6 +204,11 @@ object UpdateManager {
             val bytes = conn.inputStream.use { it.readBytes() }
             Log.i(TAG, "Downloaded ${bytes.size} bytes from ${info.url}")
             return bytes
+        } catch (e: java.net.UnknownHostException) {
+            lastResult = UpdateResult.NO_NETWORK
+            lastError = "Network error: ${e.message}"
+            Log.w(TAG, "downloadEncrypted unknown host: ${e.message}")
+            return null
         } catch (e: java.io.IOException) {
             lastResult = UpdateResult.NO_NETWORK
             lastError = "Network error: ${e.message}"
