@@ -46,6 +46,7 @@ function buildHTML() {
     'js/validation.js',
     'js/classification.js',
     'js/render.js',
+    'js/i18n.js',
     'js/ui.js',
     'js/mva-pediatric-flowchart.js',
     'js/infant-followup-flowchart.js'

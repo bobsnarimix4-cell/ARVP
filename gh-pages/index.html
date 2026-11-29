@@ -47,8 +47,14 @@
         <div class="hicon">
           <img src="icons/icon-192.png" alt="Logo PEC VIH">
         </div>
-        <div class="header-titles">
-          <h1>ARV.P</h1>
+        <div class="header-titles" style="width:100%;">
+          <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+            <h1 style="margin:0;">ARV.P</h1>
+            <div role="group" aria-label="Language selection" style="display:flex; gap:4px; font-size:11px; font-weight:700;">
+              <button type="button" onclick="ARVP_I18N.setLang('fr')" id="langFrBtn" style="background:none; border:1px solid rgba(13,47,122,0.3); border-radius:6px; padding:3px 8px; cursor:pointer; color:#0d2f7a; font-family:inherit;">FR</button>
+              <button type="button" onclick="ARVP_I18N.setLang('en')" id="langEnBtn" style="background:none; border:1px solid rgba(13,47,122,0.3); border-radius:6px; padding:3px 8px; cursor:pointer; color:#0d2f7a; font-family:inherit;">EN</button>
+            </div>
+          </div>
           <div class="subtitle" id="pageSubtitle">Posologies ARV selon le poids</div>
         </div>
       </div>

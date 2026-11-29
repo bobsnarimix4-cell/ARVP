@@ -21,12 +21,51 @@
   }
   clearLegacyRemoteData();
 
+  // Apply i18n translations
+  var i18n = window.ARVP_I18N;
+  if (i18n) {
+    document.documentElement.setAttribute('lang', i18n.currentLang);
+    var frBtn = document.getElementById('langFrBtn');
+    var enBtn = document.getElementById('langEnBtn');
+    if (frBtn && enBtn) {
+      if (i18n.currentLang === 'en') {
+        enBtn.style.background = '#0d2f7a';
+        enBtn.style.color = '#fff';
+      } else {
+        frBtn.style.background = '#0d2f7a';
+        frBtn.style.color = '#fff';
+      }
+    }
+    var tabCalc = document.querySelector('.nav-btn[data-page="calc"] span');
+    var tabSuivi = document.querySelector('.nav-btn[data-page="suivi"] span');
+    var tabRes = document.querySelector('.nav-btn[data-page="res"] span');
+    if (tabCalc) tabCalc.textContent = i18n.t('posologies');
+    if (tabSuivi) tabSuivi.textContent = i18n.t('suivi');
+    if (tabRes) tabRes.textContent = i18n.t('ressources');
+
+    var disclaimerSpan = document.querySelector('.disclaimer span');
+    if (disclaimerSpan) disclaimerSpan.textContent = i18n.t('disclaimer');
+
+    var wlabel = document.querySelector('.wlabel');
+    if (wlabel) wlabel.textContent = i18n.t('weightLabel');
+
+    var sep = document.querySelector('.qtests .sep');
+    if (sep) sep.textContent = i18n.t('tester');
+
+    var itext = document.querySelector('.itext');
+    if (itext) itext.textContent = i18n.t('installText');
+
+    var installBtn = document.getElementById('installBtn');
+    if (installBtn) installBtn.textContent = i18n.t('installBtn');
+  }
+
   window.switchPage = function (p) {
     currentPage = p;
+    var i18n = window.ARVP_I18N;
     var subtitles = {
-      calc: 'Posologies ARV selon le poids',
-      suivi: 'Suivi clinique et biologique',
-      res: 'Ressources'
+      calc: i18n ? i18n.t('subtitleCalc') : 'Posologies ARV selon le poids',
+      suivi: i18n ? i18n.t('subtitleSuivi') : 'Suivi clinique et biologique',
+      res: i18n ? i18n.t('subtitleRes') : 'Ressources'
     };
     document.getElementById('pageSubtitle').textContent = subtitles[p] || '';
     document.querySelectorAll('.page-content').forEach(function (x) { x.classList.remove('active'); });
