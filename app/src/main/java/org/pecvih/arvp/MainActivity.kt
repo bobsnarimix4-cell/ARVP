@@ -3,7 +3,7 @@ package org.pecvih.arvp
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.util.Log
-import android.webkit.JavascriptInterface
+
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -14,7 +14,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.annotation.Keep
+
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.mutableStateOf
@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.pecvih.arvp.ui.theme.ARVPédiatriqueTheme
 import java.util.concurrent.atomic.AtomicBoolean
-import kotlin.time.Duration.Companion.minutes
+
 import kotlin.time.Duration.Companion.seconds
 
 class MainActivity : ComponentActivity() {
@@ -110,6 +110,11 @@ class MainActivity : ComponentActivity() {
                         }
                         UpdateManager.UpdateResult.NO_NETWORK -> {
                             Log.w(TAG, "No network: ${UpdateManager.lastError}")
+                            Toast.makeText(
+                                this@MainActivity,
+                                "Pas de mise à jour disponible pour l'instant",
+                                Toast.LENGTH_SHORT
+                            ).show()
                         }
                         UpdateManager.UpdateResult.HASH_MISMATCH -> {
                             Toast.makeText(
@@ -146,15 +151,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun startPeriodicCheck() {
-        lifecycleScope.launch {
-            delay(1.minutes)
-            while (true) {
-                runUpdateCheck()
-                delay(CHECK_INTERVAL_MINUTES.minutes)
-            }
-        }
-    }
+
 
     @SuppressLint("SetJavaScriptEnabled", "AddJavascriptInterface")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -221,7 +218,7 @@ class MainActivity : ComponentActivity() {
                             }
                             webChromeClient = WebChromeClient()
 
-                            addJavascriptInterface(UpdateBridge(), "ARVPUpdate")
+                            // removed UpdateBridge
                         }
                         loadContent()
                     }
@@ -241,7 +238,6 @@ class MainActivity : ComponentActivity() {
             delay(2.seconds)
             runUpdateCheck()
         }
-        startPeriodicCheck()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -254,24 +250,8 @@ class MainActivity : ComponentActivity() {
         webView?.restoreState(savedInstanceState)
     }
 
-    @Keep
-    @Suppress("unused")
-    inner class UpdateBridge {
-        @JavascriptInterface
-        fun checkForUpdate() {
-            runUpdateCheck()
-        }
-
-        @JavascriptInterface
-        fun forceUpdate() {
-            UpdateManager.clearUpdate(this@MainActivity)
-            runUpdateCheck()
-        }
-    }
-
     companion object {
         private const val TAG = "ARVP_Main"
-        private const val CHECK_INTERVAL_MINUTES = 5
 
         private fun makeToastJS(message: String, color: String = "#0e7a4e"): String {
             val escaped = message.replace("'", "\\'")
