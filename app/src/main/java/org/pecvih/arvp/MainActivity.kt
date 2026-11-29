@@ -163,7 +163,14 @@ class MainActivity : ComponentActivity() {
 
         splashScreen.setKeepOnScreenCondition { !isReady.value }
         splashScreen.setOnExitAnimationListener { splashScreenViewProvider ->
-            splashScreenViewProvider.remove()
+            val view = splashScreenViewProvider.view
+            view.animate()
+                .alpha(0f)
+                .setDuration(300L)
+                .withEndAction {
+                    splashScreenViewProvider.remove()
+                }
+                .start()
         }
 
         if (SecurityDetector.isAppDisabled() || SecurityDetector.isRemoteDisabled(this)) {
