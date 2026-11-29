@@ -21,11 +21,13 @@ async function main() {
 
   const svg = fs.readFileSync(svgPath);
   const svgFg = fs.readFileSync(path.join(__dirname, 'icon-foreground.svg'));
+  const svgSplash = fs.readFileSync(path.join(__dirname, 'icon-splash.svg'));
 
   const outputs = [
     { input: svg, size: 512, file: path.join(root, 'www', 'icons', 'icon-512.png') },
     { input: svg, size: 192, file: path.join(root, 'www', 'icons', 'icon-192.png') },
     { input: svgFg, size: 432, file: path.join(root, 'app', 'src', 'main', 'res', 'drawable', 'ic_arv_foreground.png') },
+    { input: svgSplash, size: 1024, file: path.join(root, 'app', 'src', 'main', 'res', 'drawable', 'ic_splash_logo.png') },
     { input: svg, size: 192, file: path.join(root, 'app', 'src', 'main', 'res', 'mipmap-xxxhdpi', 'ic_launcher.png') },
     { input: svg, size: 192, file: path.join(root, 'app', 'src', 'main', 'res', 'mipmap-xxxhdpi', 'ic_launcher_round.png') },
     { input: svg, size: 144, file: path.join(root, 'app', 'src', 'main', 'res', 'mipmap-xxhdpi', 'ic_launcher.png') },

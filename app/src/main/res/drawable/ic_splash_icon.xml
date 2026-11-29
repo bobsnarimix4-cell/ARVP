@@ -5,7 +5,7 @@
         android:width="160dp"
         android:height="160dp">
         <bitmap
-            android:src="@drawable/ic_arv_foreground"
+            android:src="@drawable/ic_splash_logo"
             android:gravity="fill" />
     </item>
 </layer-list>
