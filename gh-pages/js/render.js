@@ -2,7 +2,7 @@
 (function () {
   var A = window.__ARVP;
 
-  function t(key, fallback) {
+  function tr(key, fallback) {
     var i18n = window.ARVP_I18N;
     return i18n ? i18n.t(key) : fallback;
   }
@@ -53,11 +53,11 @@
   function doseChip(t, nom) {
     if (!t) return '';
     var escapeHtml = A.escapeHtml;
-    var onceStr = t('onceDaily', 'prise unique /j');
-    var morningLbl = t('morningLabel', '🌅 Matin:');
-    var eveningLbl = t('eveningLabel', '🌙 Soir:');
+    var onceStr = tr('onceDaily', 'prise unique /j');
+    var morningLbl = tr('morningLabel', '🌅 Matin:');
+    var eveningLbl = tr('eveningLabel', '🌙 Soir:');
     if (t.pu !== undefined) {
-      var ht = t.heure === 'matin' ? "<span class='ddose-heure' style='margin:0; width:fit-content'>\u2600\uFE0F " + t('morning', 'matin') + "</span>" : '';
+      var ht = t.heure === 'matin' ? "<span class='ddose-heure' style='margin:0; width:fit-content'>\u2600\uFE0F " + tr('morning', 'matin') + "</span>" : '';
       var isPALD6 = (nom.indexOf('pALD') !== -1 && t.pu === '6 cp');
       if (isPALD6) {
         return "<div style='display:flex; align-items:center; flex-wrap:wrap; gap:8px'>" + pills(t.pu, nom, true) + "<span class='ddose-val'>" + escapeHtml(t.pu) + "</span><span class='ddose-tag'>" + onceStr + "</span>" + ht + "</div>";
@@ -88,8 +88,8 @@
 
     if (isCTX) {
       var rows = A.ctmx;
-      var cols = [t('ctxBand', 'Tranche (Poids/Âge)'), t('ctxSyrup', 'Sirop (200/40)'), t('ctxSimple', 'Cp Simple (400/80)'), t('ctxFort', 'Cp Fort (800/160)')];
-      var title = t('ctxTitle', 'Doses Cotrimoxazole (CTX)');
+      var cols = [tr('ctxBand', 'Tranche (Poids/Âge)'), tr('ctxSyrup', 'Sirop (200/40)'), tr('ctxSimple', 'Cp Simple (400/80)'), tr('ctxFort', 'Cp Fort (800/160)')];
+      var title = tr('ctxTitle', 'Doses Cotrimoxazole (CTX)');
       var hi = -1;
       if (!isNaN(w)) {
         if (w < 5) hi = 0;
@@ -112,8 +112,8 @@
     // INH TPT Table
     var is3HP = !isNaN(w) && w >= 50;
     var rows = is3HP ? (A.inh3hp || []) : (A.inh3rh || []);
-    var cols = [t('tptWeight', 'Poids'), t('tptDose', 'Dose')];
-    var title = is3HP ? t('tpt3hpTitle', 'Posologie TPT 3HP (3 mois)') : t('tpt3rhTitle', 'Posologie TPT 3RH (3 mois)');
+    var cols = [tr('tptWeight', 'Poids'), tr('tptDose', 'Dose')];
+    var title = is3HP ? tr('tpt3hpTitle', 'Posologie TPT 3HP (3 mois)') : tr('tpt3rhTitle', 'Posologie TPT 3RH (3 mois)');
     var hi = -1;
     if (is3HP) {
       hi = 0;
@@ -131,7 +131,7 @@
     h += '</tbody></table></div>';
 
     if (is3HP) {
-      h += "<div class='tb-note'>" + t('tptNote', '<b>Femme enceinte ou allaitante : 6H</b> — Isoniazide 300 mg, 1 comprimé par jour pendant 6 mois (pas de 3HP). Suivi obstétrical habituel maintenu.') + "</div>";
+      h += "<div class='tb-note'>" + tr('tptNote', '<b>Femme enceinte ou allaitante : 6H</b> — Isoniazide 300 mg, 1 comprimé par jour pendant 6 mois (pas de 3HP). Suivi obstétrical habituel maintenu.') + "</div>";
     }
     return h;
   }
@@ -139,43 +139,43 @@
   function renderProphylaxies(w) {
     var is3HP = !isNaN(w) && w >= 50;
     var rh = '';
-    rh += "<div class='card card-proc'><div class='slabel proc-label'>" + t('preventiveHeader', '🩺 TRAITEMENTS PRÉVENTIFS (Prophylaxies)') + "</div>";
+    rh += "<div class='card card-proc'><div class='slabel proc-label'>" + tr('preventiveHeader', '🩺 TRAITEMENTS PRÉVENTIFS (Prophylaxies)') + "</div>";
 
     rh += "<div class='proc-block'>";
     if (is3HP) {
-      rh += "<div class='proc-head'><span class='proc-badge'>3HP</span><b class='proc-title'>" + t('hp3Name', '3HP : ISONIAZIDE–RIFAPENTINE') + "</b></div>";
-      rh += "<div class='proc-text'>" + t('hp3Text', "Prévient la tuberculose. 3 mois, 1 prise par semaine, après exclusion d'une TB maladie. Ne pas associer aux inhibiteurs de protéase, à la doravirine ni au TAF.") + "</div>";
+      rh += "<div class='proc-head'><span class='proc-badge'>3HP</span><b class='proc-title'>" + tr('hp3Name', '3HP : ISONIAZIDE–RIFAPENTINE') + "</b></div>";
+      rh += "<div class='proc-text'>" + tr('hp3Text', "Prévient la tuberculose. 3 mois, 1 prise par semaine, après exclusion d'une TB maladie. Ne pas associer aux inhibiteurs de protéase, à la doravirine ni au TAF.") + "</div>";
     } else {
-      rh += "<div class='proc-head'><span class='proc-badge'>3RH</span><b class='proc-title'>" + t('rh3Name', '3RH : RIFAMPICINE–ISONIAZIDE') + "</b></div>";
-      rh += "<div class='proc-text'>" + t('rh3Text', "Prévient la tuberculose. 3 mois, 1 prise par jour, après exclusion d'une TB maladie. Sous DTG : 2e dose de DTG 12 h après le TAR pendant le TPT et 15 jours après l'arrêt.") + "</div>";
+      rh += "<div class='proc-head'><span class='proc-badge'>3RH</span><b class='proc-title'>" + tr('rh3Name', '3RH : RIFAMPICINE–ISONIAZIDE') + "</b></div>";
+      rh += "<div class='proc-text'>" + tr('rh3Text', "Prévient la tuberculose. 3 mois, 1 prise par jour, après exclusion d'une TB maladie. Sous DTG : 2e dose de DTG 12 h après le TAR pendant le TPT et 15 jours après l'arrêt.") + "</div>";
     }
     rh += genTable('INH', w) + '</div>';
     rh += "<hr class='proc-hr'>";
-    rh += "<div><div class='proc-head'><span class='proc-badge ctx'>CTX</span><b class='proc-title'>COTRIMOXAZOLE</b></div><div class='proc-text'>" + t('ctxText', "Prévient les infections opportunistes. Arrêt si CV < 1000 copies sur 2 mesures consécutives.") + "</div>" + genTable('CTX', w) + '</div></div>';
+    rh += "<div><div class='proc-head'><span class='proc-badge ctx'>CTX</span><b class='proc-title'>COTRIMOXAZOLE</b></div><div class='proc-text'>" + tr('ctxText', "Prévient les infections opportunistes. Arrêt si CV < 1000 copies sur 2 mesures consécutives.") + "</div>" + genTable('CTX', w) + '</div></div>';
     return rh;
   }
 
   function renderSuivi(w) {
     var rh = '';
     rh += "<div class='card suivi-card suivi-clin'>" +
-      "<div class='slabel suivi-label'>" + t('suiviClinTitle', '📅 SUIVI CLINIQUE') + "</div>" +
-      "<div class='suivi-sub'>" + t('periodicity', 'Périodicité :') + "</div>" +
-      "<ul class='rlist'><li class='ritem'><span class='rdot'></span>" + t('suiviClin1', "Mensuelle (voire toutes les deux semaines) à l'initiation du traitement ou enfant instable.") + "</li><li class='ritem'><span class='rdot'></span>" + t('suiviClin2', "Tous les 3 mois : enfant stable (sous TAR depuis au moins 6 mois).") + "</li></ul>" +
-      "<div class='suivi-sub'>" + t('suiviElements', 'Éléments du suivi :') + "</div>" +
-      "<ul class='rlist'><li class='ritem'><span class='rdot'></span>" + t('suiviClinItem1', 'Surveillance de la croissance par la mesure du poids et de la taille') + "</li><li class='ritem'><span class='rdot'></span>" + t('suiviClinItem2', 'Rechercher une toux persistante, un amaigrissement et une fièvre') + "</li><li class='ritem'><span class='rdot'></span>" + t('suiviClinItem3', 'Rechercher des signes de gravité (PCIME)') + "</li></ul>" +
-      "<div class='suivi-sub'>" + t('adherence', "Évaluation de l'Observance :") + "</div>" +
-      "<ul class='rlist'><li class='ritem'><span class='rdot'></span>" + t('adherence1', "S'assurer de la prise régulière des médicaments") + "</li><li class='ritem'><span class='rdot'></span>" + t('adherence2', "Réadapter la posologie des ARV en fonction du poids de l'enfant") + "</li></ul></div>";
+      "<div class='slabel suivi-label'>" + tr('suiviClinTitle', '📅 SUIVI CLINIQUE') + "</div>" +
+      "<div class='suivi-sub'>" + tr('periodicity', 'Périodicité :') + "</div>" +
+      "<ul class='rlist'><li class='ritem'><span class='rdot'></span>" + tr('suiviClin1', "Mensuelle (voire toutes les deux semaines) à l'initiation du traitement ou enfant instable.") + "</li><li class='ritem'><span class='rdot'></span>" + tr('suiviClin2', "Tous les 3 mois : enfant stable (sous TAR depuis au moins 6 mois).") + "</li></ul>" +
+      "<div class='suivi-sub'>" + tr('suiviElements', 'Éléments du suivi :') + "</div>" +
+      "<ul class='rlist'><li class='ritem'><span class='rdot'></span>" + tr('suiviClinItem1', 'Surveillance de la croissance par la mesure du poids et de la taille') + "</li><li class='ritem'><span class='rdot'></span>" + tr('suiviClinItem2', 'Rechercher une toux persistante, un amaigrissement et une fièvre') + "</li><li class='ritem'><span class='rdot'></span>" + tr('suiviClinItem3', 'Rechercher des signes de gravité (PCIME)') + "</li></ul>" +
+      "<div class='suivi-sub'>" + tr('adherence', "Évaluation de l'Observance :") + "</div>" +
+      "<ul class='rlist'><li class='ritem'><span class='rdot'></span>" + tr('adherence1', "S'assurer de la prise régulière des médicaments") + "</li><li class='ritem'><span class='rdot'></span>" + tr('adherence2', "Réadapter la posologie des ARV en fonction du poids de l'enfant") + "</li></ul></div>";
     rh += "<div class='card suivi-card suivi-bio'>" +
-      "<div class='slabel suivi-label'>" + t('suiviBioTitle', '🧪 SUIVI BIOLOGIQUE') + "</div>" +
-      "<div class='suivi-periode'>" + t('suiviBioPeriod', 'Périodicité : tous les six mois') + "</div>" +
-      "<div class='suivi-sub'>" + t('suiviBioItemsTitle', 'Eléments de suivi') + "</div>" +
-      "<ul class='rlist'><li class='ritem'><span class='rdot'></span>" + t('bio1', 'Charge virale') + "</li><li class='ritem'><span class='rdot'></span>" + t('bio2', 'Taux de CD4') + "</li><li class='ritem'><span class='rdot'></span>" + t('bio3', 'Numération formule sanguine') + "</li><li class='ritem'><span class='rdot'></span>" + t('bio4', 'Créatininémie') + "</li><li class='ritem'><span class='rdot'></span>" + t('bio5', 'Transaminases hépatiques') + "</li></ul></div>";
+      "<div class='slabel suivi-label'>" + tr('suiviBioTitle', '🧪 SUIVI BIOLOGIQUE') + "</div>" +
+      "<div class='suivi-periode'>" + tr('suiviBioPeriod', 'Périodicité : tous les six mois') + "</div>" +
+      "<div class='suivi-sub'>" + tr('suiviBioItemsTitle', 'Eléments de suivi') + "</div>" +
+      "<ul class='rlist'><li class='ritem'><span class='rdot'></span>" + tr('bio1', 'Charge virale') + "</li><li class='ritem'><span class='rdot'></span>" + tr('bio2', 'Taux de CD4') + "</li><li class='ritem'><span class='rdot'></span>" + tr('bio3', 'Numération formule sanguine') + "</li><li class='ritem'><span class='rdot'></span>" + tr('bio4', 'Créatininémie') + "</li><li class='ritem'><span class='rdot'></span>" + tr('bio5', 'Transaminases hépatiques') + "</li></ul></div>";
     rh += "<div class='card suivi-card suivi-ref'>" +
-      "<div class='slabel suivi-label'>" + t('refTitle', 'CRITÈRES DEVANT CONDUIRE A UNE RÉFÉRENCE') + "</div>" +
-      "<div class='suivi-sub'>" + t('refClinTitle', 'Critères cliniques') + "</div>" +
-      "<ul class='rlist'><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + t('refClin1', 'Perte poids lors de deux visites consécutives') + "</li><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + t('refClin2', 'Signes de gravité PCIME') + "</li><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + t('refClin3', 'Enfant infecté malgré la PTME') + "</li></ul>" +
-      "<div class='suivi-sub'>" + t('refBioTitle', 'Critères biologiques :') + "</div>" +
-      "<ul class='rlist'><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + t('refBio1', 'Échec virologique : une charge virale supérieure à 1000 copies après deux mesures consécutives malgré un traitement bien conduit') + "</li><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + t('refBio2', 'Anomalie NFS, créatininémie et transaminases') + "</li></ul></div>";
+      "<div class='slabel suivi-label'>" + tr('refTitle', 'CRITÈRES DEVANT CONDUIRE A UNE RÉFÉRENCE') + "</div>" +
+      "<div class='suivi-sub'>" + tr('refClinTitle', 'Critères cliniques') + "</div>" +
+      "<ul class='rlist'><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + tr('refClin1', 'Perte poids lors de deux visites consécutives') + "</li><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + tr('refClin2', 'Signes de gravité PCIME') + "</li><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + tr('refClin3', 'Enfant infecté malgré la PTME') + "</li></ul>" +
+      "<div class='suivi-sub'>" + tr('refBioTitle', 'Critères biologiques :') + "</div>" +
+      "<ul class='rlist'><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + tr('refBio1', 'Échec virologique : une charge virale supérieure à 1000 copies après deux mesures consécutives malgré un traitement bien conduit') + "</li><li class='ritem ref-txt'><span class='rdot ref-dot'></span>" + tr('refBio2', 'Anomalie NFS, créatininémie et transaminases') + "</li></ul></div>";
     document.getElementById('results-suivi').innerHTML = rh;
   }
 
@@ -198,14 +198,14 @@
     }
     if (isNaN(w)) {
       err.style.display = 'flex';
-      errtxt.textContent = t('errInvalid', 'Poids invalide : saisir un nombre (ex. 12,5).');
+      errtxt.textContent = tr('errInvalid', 'Poids invalide : saisir un nombre (ex. 12,5).');
       res.style.display = 'none';
       renderSuivi(NaN);
       return;
     }
     if (idx === -1) {
       err.style.display = 'flex';
-      errtxt.textContent = t('errRange', 'Hors intervalle (3-200 kg).');
+      errtxt.textContent = tr('errRange', 'Hors intervalle (3-200 kg).');
       res.style.display = 'none';
       renderSuivi(NaN);
       return;
@@ -229,7 +229,7 @@
         var molName = it.arv.nom;
         var molImg = it.arv.img;
         var bottleImg = molImg ? "<img class='dchip-mini-bottle' src='" + escapeHtml(molImg) + "' style='z-index:10' alt=''>" : '';
-        var dispText = it.arv.isDispersible ? t('dispersible', 'Dispersible') : t('nonDispersible', 'Non dispersible');
+        var dispText = it.arv.isDispersible ? tr('dispersible', 'Dispersible') : tr('nonDispersible', 'Non dispersible');
         h += "<div class='dchip' style='border-color:" + border + "'><div class='dchip-content'><div class='dname' style='color:" + accent + "'>" + escapeHtml(molName) + "</div><div class='ddose'>" + doseChip(it.t, molName) + "</div></div>" + bottleImg + '</div>';
         badgeList.push("<span class='dchip-badge'><span style='color:" + accent + ";font-weight:700'>" + escapeHtml(molName) + '</span> ' + "<span class='disp-tag' style='background:" + (it.arv.isDispersible ? accent : '#607d8b') + "'>" + dispText + '</span></span>');
       });
