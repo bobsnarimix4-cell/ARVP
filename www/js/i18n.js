@@ -30,7 +30,7 @@
         tptWeight: "Poids",
         tptDose: "Dose",
         tptNote: "<b>Femme enceinte ou allaitante : 6H</b> — Isoniazide 300 mg, 1 comprimé par jour pendant 6 mois (pas de 3HP). Suivi obstétrical habituel maintenu.",
-        preventiveHeader: "🩺 TRAITEMENTS PRÉVENTIFS (Prophylopies)",
+        preventiveHeader: "🩺 TRAITEMENTS PRÉVENTIFS (Prophylaxies)",
         hp3Name: "3HP : ISONIAZIDE–RIFAPENTINE",
         hp3Text: "Prévient la tuberculose. 3 mois, 1 prise par semaine, après exclusion d'une TB maladie. Ne pas associer aux inhibiteurs de protéase, à la doravirine ni au TAF.",
         rh3Name: "3RH : RIFAMPICINE–ISONIAZIDE",
@@ -65,6 +65,17 @@
         refBio2: "Anomalie NFS, créatininémie et transaminases",
         errInvalid: "Poids invalide : saisir un nombre (ex. 12,5).",
         errRange: "Hors intervalle (3-200 kg).",
+        trLabels: ["3-5,9 kg", "6-9,9 kg", "10-13,9 kg", "14-19,9 kg", "20-24,9 kg", "25-29,9 kg", ">= 30 kg"],
+        ctmxLabels: ["< 5 kg ou < 6 mois", "5-14 kg ou 6 mois-5 ans", "15-29 kg ou 6-14 ans", "+ de 30 kg ou > 15 ans"],
+        tpt3rhDoses: [
+          "1 cp (75/50 mg) / jour",
+          "2 cp (75/50 mg) / jour",
+          "3 cp (75/50 mg) / jour",
+          "4 cp (75/50 mg) / jour",
+          "2 cp (150/75 mg) / jour",
+          "3 cp (150/75 mg) / jour"
+        ],
+        tpt3hpDose: "3 cp en une prise, 1 fois par semaine, pendant 3 mois",
         // Ressources / MVA
         resFullscreenHint: "Touchez pour afficher en plein écran",
         resFullscreenBtn: "🔍 Plein écran",
@@ -179,6 +190,17 @@
         refBio2: "CBC, creatinine, and transaminase abnormalities",
         errInvalid: "Invalid weight: enter a number (e.g. 12.5).",
         errRange: "Out of range (3-200 kg).",
+        trLabels: ["3-5.9 kg", "6-9.9 kg", "10-13.9 kg", "14-19.9 kg", "20-24.9 kg", "25-29.9 kg", ">= 30 kg"],
+        ctmxLabels: ["< 5 kg or < 6 months", "5-14 kg or 6 months-5 years", "15-29 kg or 6-14 years", "> 30 kg or > 15 years"],
+        tpt3rhDoses: [
+          "1 tab (75/50 mg) / day",
+          "2 tabs (75/50 mg) / day",
+          "3 tabs (75/50 mg) / day",
+          "4 tabs (75/50 mg) / day",
+          "2 tabs (150/75 mg) / day",
+          "3 tabs (150/75 mg) / day"
+        ],
+        tpt3hpDose: "3 tablets in a single dose, once weekly, for 3 months",
         // Ressources / MVA
         resFullscreenHint: "Tap to view full screen",
         resFullscreenBtn: "🔍 Full screen",

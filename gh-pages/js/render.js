@@ -7,6 +7,13 @@
     return i18n ? i18n.t(key) : fallback;
   }
 
+  function getTrancheLabel(T) {
+    var trancheIdx = A.tranches.indexOf(T);
+    var i18n = window.ARVP_I18N;
+    var trLabels = i18n && i18n.translations[i18n.currentLang] && i18n.translations[i18n.currentLang].trLabels;
+    return (trLabels && trancheIdx !== -1) ? trLabels[trancheIdx] : T.label;
+  }
+
   /* Couleurs issues des données : n'accepter que des valeurs CSS sûres. */
   function safeColor(value, fallback) {
     if (typeof value === 'string') {
@@ -103,7 +110,11 @@
       h += '</tr></thead><tbody>';
       rows.forEach(function (r, i) {
         var isHl = hi !== -1 && i === hi;
-        h += "<tr class='" + (isHl ? 'hl' : '') + "'><td>" + escapeHtml(r.label) + "</td><td class='mono-cell'>" + escapeHtml(r.susp) + "</td><td class='mono-cell'>" + escapeHtml(r.simple) + "</td><td class='mono-cell'>" + escapeHtml(r.fort) + '</td></tr>';
+        var ctmxIdx = rows.indexOf(r);
+        var i18n = window.ARVP_I18N;
+        var ctmxLabels = i18n && i18n.translations[i18n.currentLang] && i18n.translations[i18n.currentLang].ctmxLabels;
+        var labelStr = (ctmxLabels && ctmxIdx !== -1) ? ctmxLabels[ctmxIdx] : r.label;
+        h += "<tr class='" + (isHl ? 'hl' : '') + "'><td>" + escapeHtml(labelStr) + "</td><td class='mono-cell'>" + escapeHtml(r.susp) + "</td><td class='mono-cell'>" + escapeHtml(r.simple) + "</td><td class='mono-cell'>" + escapeHtml(r.fort) + '</td></tr>';
       });
       h += '</tbody></table></div>';
       return h;
@@ -126,7 +137,12 @@
     h += '</tr></thead><tbody>';
     rows.forEach(function (r, i) {
       var isHl = hi !== -1 && i === hi;
-      h += "<tr class='" + (isHl ? 'hl' : '') + "'><td>" + escapeHtml(r.p) + "</td><td class='mono-cell'>" + escapeHtml(r.d) + '</td></tr>';
+      var tptIdx = rows.indexOf(r);
+      var i18n = window.ARVP_I18N;
+      var tptDoses = i18n && i18n.translations[i18n.currentLang] && i18n.translations[i18n.currentLang].tpt3rhDoses;
+      var doseStr = (!is3HP && tptDoses && tptIdx !== -1) ? tptDoses[tptIdx] : r.d;
+      if (is3HP) doseStr = tr('tpt3hpDose', r.d);
+      h += "<tr class='" + (isHl ? 'hl' : '') + "'><td>" + escapeHtml(r.p) + "</td><td class='mono-cell'>" + escapeHtml(doseStr) + '</td></tr>';
     });
     h += '</tbody></table></div>';
 
@@ -213,6 +229,7 @@
     err.style.display = 'none';
     res.style.display = 'block';
     var T = A.tranches[idx];
+    var trancheLabel = getTrancheLabel(T);
     var G = grpBySchema(idx);
     var O = [];
     ['a', 'b', 'c', 'd'].forEach(function (s) {
@@ -223,7 +240,7 @@
       var bg = safeColor(info && info.bg, '#eaf0fd');
       var border = safeColor(info && info.border, '#3a6ad4');
       var h = "<div class='card arv-card' style='border-top:5px solid " + border + ';background:' + bg + "'>";
-      h += "<div class='slabel' style='color:" + accent + "'>" + badge(s) + ' ' + escapeHtml(info.label) + ' \u2014 ' + escapeHtml(T.label) + '</div>';
+      h += "<div class='slabel' style='color:" + accent + "'>" + badge(s) + ' ' + escapeHtml(info.label) + ' \u2014 ' + escapeHtml(trancheLabel) + '</div>';
       var badgeList = [];
       items.forEach(function (it) {
         var molName = it.arv.nom;
