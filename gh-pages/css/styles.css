@@ -98,8 +98,10 @@ h1{font-size:clamp(1.2rem, 4.5vw, 1.5rem);font-weight:850;color:#0d2f7a;letter-s
 .rseg.active{background:#2176d2}
 .rlabels{display:flex;justify-content:space-between;margin-top:2px}
 .rlabels span{font-family:'DM Mono',monospace;font-size:0.55rem;color:rgba(13,47,122,0.6);font-weight:600}
-.qtests{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.8rem;align-items:center}
-.qbtn{background:rgba(13,47,122,0.04);border:1px solid rgba(13,47,122,0.1);border-radius:8px;padding:0.4rem 0.6rem;font-family:'DM Mono',monospace;font-size:0.75rem;color:#0d2f7a;cursor:pointer;font-weight:600;transition: all 0.2s ease}
+.qtests{position:relative;display:flex;gap:0.3rem;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin-top:0.6rem;align-items:center;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}
+.qtests::-webkit-scrollbar{display:none}
+.qtests>.sep,.qtests>.qbtn{flex:0 0 auto}
+.qbtn{background:rgba(13,47,122,0.04);border:1px solid rgba(13,47,122,0.1);border-radius:8px;padding:0.4rem 0.35rem;font-family:'DM Mono',monospace;font-size:0.75rem;color:#0d2f7a;cursor:pointer;font-weight:600;transition: all 0.2s ease}
 .qbtn:hover{background:rgba(13,47,122,0.08);border-color:rgba(13,47,122,0.2)}
 .qbtn:active{transform: scale(0.96)}
 .sep{color:#90a4ae;font-size:0.75rem;font-weight:600;margin-right:0.2rem}
@@ -427,6 +429,22 @@ tr.hl td{background:rgba(13,47,122,0.08);font-weight:700;color:#000}
 .nav-btn:focus-visible {
   outline: 2px solid #0d2f7a;
   outline-offset: -2px;
+}
+/* Ligne « Tester » : libellé masqué visuellement sur petits écrans
+   (conservé pour les lecteurs d'écran) afin de tenir sur une seule rangée. */
+@media (max-width: 520px) {
+  .qtests .sep {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
 }
 @media (prefers-color-scheme: dark) {
   .lang-btn {

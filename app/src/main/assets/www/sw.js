@@ -1,4 +1,4 @@
-const CACHE = 'pec-vih-v507';
+const CACHE = 'pec-vih-v508';
 const ASSETS = [
   './',
   './index.html',
