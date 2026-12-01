@@ -29,6 +29,14 @@
     document.documentElement.setAttribute('lang', i18n.currentLang);
     var frBtn = document.getElementById('langFrBtn');
     var enBtn = document.getElementById('langEnBtn');
+    if (frBtn && !frBtn._hasListener) {
+      frBtn._hasListener = true;
+      frBtn.addEventListener('click', function() { i18n.setLang('fr'); });
+    }
+    if (enBtn && !enBtn._hasListener) {
+      enBtn._hasListener = true;
+      enBtn.addEventListener('click', function() { i18n.setLang('en'); });
+    }
     if (frBtn && enBtn) {
       if (i18n.currentLang === 'en') {
         enBtn.style.background = '#0d2f7a';
