@@ -79,6 +79,8 @@
         // Ressources / MVA
         resFullscreenHint: "Touchez pour afficher en plein écran",
         resFullscreenBtn: "🔍 Plein écran",
+        diagAlgoTitle: "Algorithme du diagnostic",
+        mvaAlgoTitle: "Organigramme MVA — Prise en charge du VIH chez l'enfant",
         mvaDefTitle: "MVA — Définition",
         mvaIntro: "Un enfant est à un stade avancé de la maladie à VIH (MVA) s’il répond à l’un des critères suivants :",
         mvaUnder5: "Enfant de moins de 5 ans",
@@ -204,6 +206,8 @@
         // Ressources / MVA
         resFullscreenHint: "Tap to view full screen",
         resFullscreenBtn: "🔍 Full screen",
+        diagAlgoTitle: "Diagnostic Algorithm",
+        mvaAlgoTitle: "AWD Flowchart — Pediatric HIV Management",
         mvaDefTitle: "AWD — Advanced HIV Disease Definition",
         mvaIntro: "A child has advanced HIV disease (AWD) if they meet any of the following criteria:",
         mvaUnder5: "Children under 5 years old",
