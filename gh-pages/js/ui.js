@@ -72,6 +72,18 @@
     var installBtn = document.getElementById('installBtn');
     if (installBtn) installBtn.textContent = i18n.t('installBtn');
 
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var key = el.getAttribute('data-i18n');
+      var translated = i18n.t(key);
+      if (translated) {
+        if (el.hasAttribute('data-i18n-html')) {
+          el.innerHTML = translated;
+        } else {
+          el.textContent = translated;
+        }
+      }
+    });
+
     if (typeof window.switchPage === 'function') {
       window.switchPage(window.currentPage);
     }
