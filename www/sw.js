@@ -1,4 +1,4 @@
-const CACHE = 'pec-vih-v506';
+const CACHE = 'pec-vih-v507';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS = [
   './js/validation.js',
   './js/classification.js',
   './js/render.js',
+  './js/i18n.js',
   './js/ui.js',
   './js/mva-pediatric-flowchart.js',
   './js/infant-followup-flowchart.js',

@@ -7,6 +7,32 @@
     return i18n ? i18n.t(key) : fallback;
   }
 
+  /* Unités de dose : "cp" (comprimé) -> "tab(s)" en anglais. */
+  function doseQty(n) {
+    if (n.indexOf('+') !== -1) return 1.5;
+    var frac = n.match(/^(\d+)\s*\/\s*(\d+)$/);
+    if (frac) return parseInt(frac[1], 10) / parseInt(frac[2], 10);
+    return parseFloat(n.replace(',', '.'));
+  }
+
+  function fmtDose(text) {
+    var i18n = window.ARVP_I18N;
+    if (!i18n || i18n.currentLang !== 'en' || typeof text !== 'string') return text;
+    return text.replace(/(\d+\s*\+\s*\d+\s*\/\s*\d+|\d+\s*\/\s*\d+|\d+(?:[.,]\d+)?)\s*cp\b/g, function (m, n) {
+      var qty = doseQty(n.replace(/\s+/g, ''));
+      if (isNaN(qty)) qty = 1;
+      return n + ' tab' + (qty > 1 ? 's' : '');
+    });
+  }
+
+  /* Libellé de formulation (A/B/C/D) traduit via i18n. */
+  function schemaLabel(s, info) {
+    var fallback = (info && info.label) || '';
+    var key = 'schema' + String(s).toUpperCase();
+    var translated = tr(key, fallback);
+    return translated === key ? fallback : translated;
+  }
+
   function getTrancheLabel(T) {
     var trancheIdx = A.tranches.indexOf(T);
     var i18n = window.ARVP_I18N;
@@ -67,11 +93,11 @@
       var ht = t.heure === 'matin' ? "<span class='ddose-heure' style='margin:0; width:fit-content'>\u2600\uFE0F " + tr('morning', 'matin') + "</span>" : '';
       var isPALD6 = (nom.indexOf('pALD') !== -1 && t.pu === '6 cp');
       if (isPALD6) {
-        return "<div style='display:flex; align-items:center; flex-wrap:wrap; gap:8px'>" + pills(t.pu, nom, true) + "<span class='ddose-val'>" + escapeHtml(t.pu) + "</span><span class='ddose-tag'>" + onceStr + "</span>" + ht + "</div>";
+        return "<div style='display:flex; align-items:center; flex-wrap:wrap; gap:8px'>" + pills(t.pu, nom, true) + "<span class='ddose-val'>" + escapeHtml(fmtDose(t.pu)) + "</span><span class='ddose-tag'>" + onceStr + "</span>" + ht + "</div>";
       }
-      return "<div style='display:flex; align-items:center; flex-wrap:wrap; gap:8px'>" + pills(t.pu, nom, false) + "<span class='ddose-val'>" + escapeHtml(t.pu) + "</span><span class='ddose-tag'>" + onceStr + "</span>" + ht + "</div>";
+      return "<div style='display:flex; align-items:center; flex-wrap:wrap; gap:8px'>" + pills(t.pu, nom, false) + "<span class='ddose-val'>" + escapeHtml(fmtDose(t.pu)) + "</span><span class='ddose-tag'>" + onceStr + "</span>" + ht + "</div>";
     }
-    return "<div style='display:flex; flex-wrap:wrap; gap:12px; margin-top:5px'><div style='display:flex; align-items:center; gap:6px'><span class='dose-lbl'>" + morningLbl + "</span>" + pills(t.m, nom) + "<span class='ddose-val'>" + escapeHtml(t.m) + "</span></div><div style='display:flex; align-items:center; gap:6px'><span class='dose-lbl'>" + eveningLbl + "</span>" + pills(t.s, nom) + "<span class='ddose-val'>" + escapeHtml(t.s) + "</span></div></div>";
+    return "<div style='display:flex; flex-wrap:wrap; gap:12px; margin-top:5px'><div style='display:flex; align-items:center; gap:6px'><span class='dose-lbl'>" + morningLbl + "</span>" + pills(t.m, nom) + "<span class='ddose-val'>" + escapeHtml(fmtDose(t.m)) + "</span></div><div style='display:flex; align-items:center; gap:6px'><span class='dose-lbl'>" + eveningLbl + "</span>" + pills(t.s, nom) + "<span class='ddose-val'>" + escapeHtml(fmtDose(t.s)) + "</span></div></div>";
   }
 
   function grpBySchema(idx) {
@@ -114,7 +140,7 @@
         var i18n = window.ARVP_I18N;
         var ctmxLabels = i18n && i18n.translations[i18n.currentLang] && i18n.translations[i18n.currentLang].ctmxLabels;
         var labelStr = (ctmxLabels && ctmxIdx !== -1) ? ctmxLabels[ctmxIdx] : r.label;
-        h += "<tr class='" + (isHl ? 'hl' : '') + "'><td>" + escapeHtml(labelStr) + "</td><td class='mono-cell'>" + escapeHtml(r.susp) + "</td><td class='mono-cell'>" + escapeHtml(r.simple) + "</td><td class='mono-cell'>" + escapeHtml(r.fort) + '</td></tr>';
+        h += "<tr class='" + (isHl ? 'hl' : '') + "'><td>" + escapeHtml(labelStr) + "</td><td class='mono-cell'>" + escapeHtml(fmtDose(r.susp)) + "</td><td class='mono-cell'>" + escapeHtml(fmtDose(r.simple)) + "</td><td class='mono-cell'>" + escapeHtml(fmtDose(r.fort)) + '</td></tr>';
       });
       h += '</tbody></table></div>';
       return h;
@@ -142,7 +168,7 @@
       var tptDoses = i18n && i18n.translations[i18n.currentLang] && i18n.translations[i18n.currentLang].tpt3rhDoses;
       var doseStr = (!is3HP && tptDoses && tptIdx !== -1) ? tptDoses[tptIdx] : r.d;
       if (is3HP) doseStr = tr('tpt3hpDose', r.d);
-      h += "<tr class='" + (isHl ? 'hl' : '') + "'><td>" + escapeHtml(r.p) + "</td><td class='mono-cell'>" + escapeHtml(doseStr) + '</td></tr>';
+      h += "<tr class='" + (isHl ? 'hl' : '') + "'><td>" + escapeHtml(r.p) + "</td><td class='mono-cell'>" + escapeHtml(fmtDose(doseStr)) + '</td></tr>';
     });
     h += '</tbody></table></div>';
 
@@ -240,7 +266,7 @@
       var bg = safeColor(info && info.bg, '#eaf0fd');
       var border = safeColor(info && info.border, '#3a6ad4');
       var h = "<div class='card arv-card' style='border-top:5px solid " + border + ';background:' + bg + "'>";
-      h += "<div class='slabel' style='color:" + accent + "'>" + badge(s) + ' ' + escapeHtml(info.label) + ' \u2014 ' + escapeHtml(trancheLabel) + '</div>';
+      h += "<div class='slabel' style='color:" + accent + "'>" + badge(s) + ' ' + escapeHtml(schemaLabel(s, info)) + ' \u2014 ' + escapeHtml(trancheLabel) + '</div>';
       var badgeList = [];
       items.forEach(function (it) {
         var molName = it.arv.nom;
@@ -268,12 +294,12 @@
     overlay.id = 'img-zoom-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Affiche en plein \u00e9cran');
+    overlay.setAttribute('aria-label', tr('zoomDialog', 'Affiche en plein \u00e9cran'));
     overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:3000;display:flex;align-items:center;justify-content:center;padding:0.5rem;box-sizing:border-box;cursor:pointer;animation:fadeIn 0.2s ease';
 
     var img = document.createElement('img');
     img.src = src;
-    img.alt = 'Signes d\'appel du VIH p\u00e9diatrique';
+    img.alt = tr('zoomAlt', 'Signes d\'appel du VIH p\u00e9diatrique');
     img.style.cssText = 'max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,0.8)';
 
     overlay.appendChild(img);

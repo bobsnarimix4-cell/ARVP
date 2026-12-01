@@ -33,6 +33,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 import kotlin.time.Duration.Companion.seconds
 
+@SuppressLint("NewApi")
 class MainActivity : ComponentActivity() {
 
     private val isReady = mutableStateOf(false)
@@ -253,6 +254,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         private const val TAG = "ARVP_Main"
 
+        @Suppress("SpellCheckingInspection")
         private fun makeToastJS(message: String, color: String = "#0e7a4e"): String {
             val escaped = message.replace("'", "\\'")
             return """
