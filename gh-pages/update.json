@@ -1,9 +1,9 @@
 {
-  "version": "5000.33",
-  "versionCode": 1796143583043,
-  "sha256": "2b41b8f1ae1a44ed240e9dffe09ed59cb0f7130038236815c2a7fe12a420ca8b",
+  "version": "5000.34",
+  "versionCode": 1796144849970,
+  "sha256": "28c52e4edeb78fd156f12e986c1b2e202c8acd3f14fc58c6299a35a17ffffcc1",
   "url": "https://bobsnarimix4-cell.github.io/ARVP/gh-pages/index.html.enc",
   "minAppVersion": "1.0",
-  "releaseDate": "2026-12-01T16:46:23.043Z",
+  "releaseDate": "2026-12-01T17:07:29.970Z",
   "releaseNotes": "Mise à jour automatique des données cliniques et du contenu."
 }

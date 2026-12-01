@@ -41,6 +41,7 @@ body{font-family:'DM Sans',sans-serif;background:#fdfcfb;height:100%;overflow:hi
 }
 .nav-btn {
   flex: 1;
+  min-height: 48px;
   border: none;
   background: transparent;
   padding: 0.6rem 0.2rem;
@@ -90,7 +91,7 @@ h1{font-size:clamp(1.2rem, 4.5vw, 1.5rem);font-weight:850;color:#0d2f7a;letter-s
 .card{background:rgba(255,255,255,0.85);border-radius:18px;border:1px solid rgba(255,255,255,1);padding:1rem;margin-bottom:1rem;backdrop-filter:blur(10px);box-shadow: 0 8px 30px rgba(0,0,0,0.03)}
 .wlabel{font-size:0.7rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#546e7a;margin-bottom:0.6rem;display:block;opacity:0.9}
 .wrow{display:flex;align-items:center;gap:0.6rem}
-.winput{flex:1;height:48px;border:2px solid rgba(13,47,122,0.08);border-radius:12px;padding:0 1rem;font-size:1.1rem;font-family:'DM Mono',monospace;font-weight:600;color:#0d2f7a;background:rgba(255,255,255,0.9);outline:none;transition: all 0.2s ease}
+.winput{flex:1;min-width:0;height:48px;border:2px solid rgba(13,47,122,0.08);border-radius:12px;padding:0 1rem;font-size:1.1rem;font-family:'DM Mono',monospace;font-weight:600;color:#0d2f7a;background:rgba(255,255,255,0.9);outline:none;transition: all 0.2s ease}
 .winput:focus{border-color:#0d2f7a;background:#fff;box-shadow: 0 0 0 4px rgba(13,47,122,0.05)}
 .ubadge{font-family:'DM Mono',monospace;font-size:0.85rem;font-weight:600;color:#0d2f7a;background:#fff;border:2px solid rgba(13,47,122,0.08);border-radius:10px;padding:0.4rem 0.8rem;flex-shrink:0}
 .rbar{margin-top:0.6rem;display:flex;gap:2px;height:4px}
@@ -429,6 +430,11 @@ tr.hl td{background:rgba(13,47,122,0.08);font-weight:700;color:#000}
 .nav-btn:focus-visible {
   outline: 2px solid #0d2f7a;
   outline-offset: -2px;
+}
+/* Lisibilité : plancher de 10 px pour les libellés secondaires sur mobile */
+@media (max-width: 480px) {
+  .disp-tag, .mva-tag, .sbadge, .ddose-tag, .ddose-lbl,
+  .dose-lbl, .fauth, .nav-btn span, th, .rlabels span { font-size: 10px; }
 }
 /* Ligne « Tester » : libellé masqué visuellement sur petits écrans
    (conservé pour les lecteurs d'écran) afin de tenir sur une seule rangée. */
